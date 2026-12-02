@@ -7,4 +7,5 @@ public abstract class SteeringBehaviourBase : MonoBehaviour
     public abstract Vector3 CalculateForce();
 
     [HideInInspector] public SteeringAgent steeringAgent;
+    public void SetTarget(Vector3 newTarget) => target = newTarget;
 }

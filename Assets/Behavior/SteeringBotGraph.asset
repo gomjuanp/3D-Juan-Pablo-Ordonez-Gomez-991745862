@@ -1,0 +1,636 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-559937402687428345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c02bb70996b49eba31d0c206e28da24, type: 3}
+  m_Name: SteeringBotGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.RuntimeBlackboardAsset
+  VersionTimestamp: 639318065036680808
+  AssetID:
+    m_Value0: 0
+    m_Value1: 0
+  m_Blackboard:
+    m_Variables:
+    - rid: 3611510915111584339
+    - rid: 3611510915111584354
+    - rid: 3611510915111584362
+    - rid: 3611510915111584372
+    - rid: 3611510915111584394
+  m_SharedBlackboardVariableGuids: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3611510915111584339
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 3611510915111584354
+      type: {class: 'BlackboardVariable`1[[SteeringBotState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5599911638742418787
+          m_Value1: 16257649325510676400
+        Name: State
+        m_Value: 0
+    - rid: 3611510915111584362
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8841325819212393864
+          m_Value1: 12421600796563833796
+        Name: MaxDistanceFromOrigin
+        m_Value: 20
+    - rid: 3611510915111584372
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12742169763931433864
+          m_Value1: 11425105331169950912
+        Name: SeekBoundsRadius
+        m_Value: 15
+    - rid: 3611510915111584394
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10027025399383051858
+          m_Value1: 4372337773619997014
+        Name: ArrivalThreshold
+        m_Value: 1.5
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bad8f2220607dac4db5082ff333fafb8, type: 3}
+  m_Name: SteeringBotGraph
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorAuthoringGraph
+  Blackboard: {fileID: 6449876959987811790}
+  m_Description: 
+  m_Nodes:
+  - rid: 3611510915111584340
+  - rid: 3611510915111584439
+  - rid: 3611510915111584447
+  - rid: 3611510915111584451
+  - rid: 3611510915111584458
+  - rid: 3611510915111584459
+  m_VersionTimestamp: 639318067080772744
+  m_SerializedVersion: 3
+  m_DebugInfo: {fileID: 649201995961842039}
+  m_RuntimeGraph: {fileID: 7097106777962874909}
+  AssetID:
+    m_Value0: 1470951590277060851
+    m_Value1: 5297006675044680139
+  Story:
+    Story: 
+    StoryVariableNames: []
+    Variables: []
+  m_NodeModelsInfo:
+  - Name: On Start
+    Story: 
+    RuntimeTypeString: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 3335272451348827663
+      m_Value1: 11549843281177505721
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Steering Wander State
+    Story: Wander until too far from origin
+    RuntimeTypeString: SteeringWanderStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 62663366690270720
+      m_Value1: 2900402176
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Steering Seek State
+    Story: Seek random point within bounds
+    RuntimeTypeString: SteeringSeekStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 261683767471616
+      m_Value1: 11329696
+    Variables: []
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: Switch
+    Story: 
+    RuntimeTypeString: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 7697158487413557231
+      m_Value1: 14836087705204215232
+    Variables:
+    - Name: EnumVariable
+      Type:
+        m_SerializableType: Unity.Behavior.BlackboardVariable, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  m_Blackboards: []
+  m_MainBlackboardAuthoringAsset: {fileID: 6449876959987811790}
+  m_CommandBuffer:
+    m_Commands: []
+  m_SubgraphsInfo: []
+  m_BlackboardMissingManagedRef: 0
+  m_GraphMissingManagedRef: 0
+  m_HasMissingTypeInManagedRef: 0
+  m_EnumDependencyCache:
+    Entries:
+    - EnumTypeId: SteeringBotState, Assembly-CSharp
+      SignatureHash: ff6d17dc472a9a92627920be6152b2b5
+  references:
+    version: 2
+    RefIds:
+    - rid: 3611510915111584340
+      type: {class: StartNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 0, y: 0}
+        ID:
+          m_Value0: 9239779125903808721
+          m_Value1: 15756143363051828557
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584341
+        NodeType:
+          m_SerializableType: Unity.Behavior.Start, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 3335272451348827663
+          m_Value1: 11549843281177505721
+        m_FieldValues: []
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 3611510915111584341
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584340
+        m_Connections:
+        - rid: 3611510915111584452
+    - rid: 3611510915111584439
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: -88.59999, y: 321.6994}
+        ID:
+          m_Value0: 7635804981758497823
+          m_Value1: 6183531277158879184
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584440
+        - rid: 3611510915111584441
+        NodeType:
+          m_SerializableType: SteeringWanderStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 62663366690270720
+          m_Value1: 2900402176
+        m_FieldValues: []
+    - rid: 3611510915111584440
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584439
+        m_Connections:
+        - rid: 3611510915111584463
+    - rid: 3611510915111584441
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584439
+        m_Connections: []
+    - rid: 3611510915111584447
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 104.199844, y: 323.30008}
+        ID:
+          m_Value0: 17008878795270771170
+          m_Value1: 13036434980278951911
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584448
+        - rid: 3611510915111584449
+        NodeType:
+          m_SerializableType: SteeringSeekStateAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 261683767471616
+          m_Value1: 11329696
+        m_FieldValues: []
+    - rid: 3611510915111584448
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584447
+        m_Connections:
+        - rid: 3611510915111584465
+    - rid: 3611510915111584449
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584447
+        m_Connections: []
+    - rid: 3611510915111584451
+      type: {class: SwitchNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 7.400013, y: 59.299995}
+        ID:
+          m_Value0: 17353700494546430313
+          m_Value1: 11209322417788193771
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584452
+        - rid: 3611510915111584460
+        - rid: 3611510915111584461
+        NodeType:
+          m_SerializableType: Unity.Behavior.SwitchComposite, Unity.Behavior, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 7697158487413557231
+          m_Value1: 14836087705204215232
+        m_FieldValues:
+        - rid: 3611510915111584455
+        m_Mode: 0
+    - rid: 3611510915111584452
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584451
+        m_Connections:
+        - rid: 3611510915111584341
+    - rid: 3611510915111584455
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: EnumVariable
+        Type:
+          m_SerializableType: System.Enum, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 3611510915111584456
+        LinkedVariable:
+          rid: 3611510915111584457
+    - rid: 3611510915111584456
+      type: {class: 'BlackboardVariable`1[[System.Enum, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+    - rid: 3611510915111584457
+      type: {class: 'TypedVariableModel`1[[SteeringBotState, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 5599911638742418787
+          m_Value1: 16257649325510676400
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 3611510915111584458
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: -88.59999, y: 169.29999}
+        ID:
+          m_Value0: 13744084150169632243
+          m_Value1: 4341914760706123225
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584462
+        - rid: 3611510915111584463
+        ParentNodeID:
+          m_Value0: 17353700494546430313
+          m_Value1: 11209322417788193771
+        PortName: Wander
+        Metadata: 0000000000000000
+    - rid: 3611510915111584459
+      type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        Position: {x: 103.40001, y: 169.29999}
+        ID:
+          m_Value0: 8514516337631247815
+          m_Value1: 4513271567582196110
+        Parents: []
+        PortModels:
+        - rid: 3611510915111584464
+        - rid: 3611510915111584465
+        ParentNodeID:
+          m_Value0: 17353700494546430313
+          m_Value1: 11209322417788193771
+        PortName: Seek
+        Metadata: 0000000000000001
+    - rid: 3611510915111584460
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Wander
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 3611510915111584451
+        m_Connections:
+        - rid: 3611510915111584462
+    - rid: 3611510915111584461
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: Seek
+        m_PortDataFlowType: 1
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 3611510915111584451
+        m_Connections:
+        - rid: 3611510915111584464
+    - rid: 3611510915111584462
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 3611510915111584458
+        m_Connections:
+        - rid: 3611510915111584460
+    - rid: 3611510915111584463
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584458
+        m_Connections:
+        - rid: 3611510915111584440
+    - rid: 3611510915111584464
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 1
+        m_NodeModel:
+          rid: 3611510915111584459
+        m_Connections:
+        - rid: 3611510915111584461
+    - rid: 3611510915111584465
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 3611510915111584459
+        m_Connections:
+        - rid: 3611510915111584448
+--- !u!114 &649201995961842039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27bb6d9a2c8d540a10dff10acc543e, type: 3}
+  m_Name: SteeringBotGraph Debug Info
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphDebugInfo
+  m_CodeBreakPointsList: []
+--- !u!114 &6449876959987811790
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd922ae02c94c87a66e46a10a7319b9, type: 3}
+  m_Name: SteeringBotGraph Blackboard
+  m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
+  AssetID:
+    m_Value0: 0
+    m_Value1: 0
+  m_Variables:
+  - rid: 3611510915111584342
+  - rid: 3611510915111584353
+  - rid: 3611510915111584361
+  - rid: 3611510915111584371
+  - rid: 3611510915111584393
+  m_VersionTimestamp: 639318065036680808
+  m_CommandBuffer:
+    m_Commands: []
+  m_RuntimeBlackboardAsset: {fileID: -559937402687428345}
+  references:
+    version: 2
+    RefIds:
+    - rid: 3611510915111584342
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 3611510915111584353
+      type: {class: 'TypedVariableModel`1[[SteeringBotState, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 5599911638742418787
+          m_Value1: 16257649325510676400
+        Name: State
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 0
+    - rid: 3611510915111584361
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 8841325819212393864
+          m_Value1: 12421600796563833796
+        Name: MaxDistanceFromOrigin
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 20
+    - rid: 3611510915111584371
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 12742169763931433864
+          m_Value1: 11425105331169950912
+        Name: SeekBoundsRadius
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 15
+    - rid: 3611510915111584393
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 10027025399383051858
+          m_Value1: 4372337773619997014
+        Name: ArrivalThreshold
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 1.5
+--- !u!114 &7097106777962874909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db920e62f70f420bb33c771449926fa4, type: 3}
+  m_Name: SteeringBotGraph
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraph
+  Graphs:
+  - rid: 3611510915111584343
+  m_DebugInfo: {fileID: 649201995961842039}
+  m_WasCompileWithPlaceholderNode: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3611510915111584343
+      type: {class: BehaviorGraphModule, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        AuthoringAssetID:
+          m_Value0: 1470951590277060851
+          m_Value1: 5297006675044680139
+        m_DebugInfo: {fileID: 649201995961842039}
+        BlackboardReference:
+          rid: 3611510915111584344
+        BlackboardGroupReferences: []
+        Root:
+          rid: 3611510915111584476
+        m_VersionTimestamp: 639318067080772744
+    - rid: 3611510915111584344
+      type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Blackboard:
+          rid: 3611510915111584346
+        m_Source: {fileID: -559937402687428345}
+    - rid: 3611510915111584346
+      type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        m_Variables:
+        - rid: 3611510915111584432
+        - rid: 3611510915111584433
+        - rid: 3611510915111584434
+        - rid: 3611510915111584435
+        - rid: 3611510915111584436
+    - rid: 3611510915111584432
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 3611510915111584433
+      type: {class: 'BlackboardVariable`1[[SteeringBotState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 5599911638742418787
+          m_Value1: 16257649325510676400
+        Name: State
+        m_Value: 0
+    - rid: 3611510915111584434
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8841325819212393864
+          m_Value1: 12421600796563833796
+        Name: MaxDistanceFromOrigin
+        m_Value: 20
+    - rid: 3611510915111584435
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12742169763931433864
+          m_Value1: 11425105331169950912
+        Name: SeekBoundsRadius
+        m_Value: 15
+    - rid: 3611510915111584436
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10027025399383051858
+          m_Value1: 4372337773619997014
+        Name: ArrivalThreshold
+        m_Value: 1.5
+    - rid: 3611510915111584476
+      type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 9239779125903808721
+          m_Value1: 15756143363051828557
+        Graph:
+          rid: 3611510915111584343
+        m_Parent:
+          rid: -2
+        m_Child:
+          rid: 3611510915111584477
+        Repeat: 1
+        AllowMultipleRepeatsPerTick: 0
+    - rid: 3611510915111584477
+      type: {class: SwitchComposite, ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        ID:
+          m_Value0: 17353700494546430313
+          m_Value1: 11209322417788193771
+        Graph:
+          rid: 3611510915111584343
+        m_Parent:
+          rid: 3611510915111584476
+        m_Children:
+        - rid: 3611510915111584478
+        - rid: 3611510915111584479
+        m_RegisteredObservers: []
+        EnumVariable:
+          rid: 3611510915111584433
+    - rid: 3611510915111584478
+      type: {class: SteeringWanderStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 7635804981758497823
+          m_Value1: 6183531277158879184
+        Graph:
+          rid: 3611510915111584343
+        m_Parent:
+          rid: 3611510915111584477
+    - rid: 3611510915111584479
+      type: {class: SteeringSeekStateAction, ns: , asm: Assembly-CSharp}
+      data:
+        ID:
+          m_Value0: 17008878795270771170
+          m_Value1: 13036434980278951911
+        Graph:
+          rid: 3611510915111584343
+        m_Parent:
+          rid: 3611510915111584477

@@ -45,7 +45,8 @@ public class SteeringAgent : MonoBehaviour
 
         foreach (SteeringBehaviourBase behaviour in steeringBehaviours)
         {
-            if (behaviour.enabled)
+            if (!behaviour.enabled) continue;
+            else if (behaviour.enabled)
             {
                 totalForce = totalForce + (behaviour.CalculateForce() * behaviour.weight);
                 totalForce = Vector3.ClampMagnitude(totalForce, maxForce);
