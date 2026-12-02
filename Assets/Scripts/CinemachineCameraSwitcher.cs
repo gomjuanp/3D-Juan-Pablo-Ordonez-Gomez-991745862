@@ -3,37 +3,60 @@ using Unity.Cinemachine; // Change to 'using Cinemachine;' if using Cinemachine 
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerInput))]
 public class CinemachineCameraSwitcher : MonoBehaviour
 {
     [SerializeField] private List<CinemachineVirtualCameraBase> cameras = new List<CinemachineVirtualCameraBase>();
-    [SerializeField] private int activePriority = 20;
-    [SerializeField] private int inactivePriority = 10;
+    [SerializeField] private string changeCamera = "ChangeCamera";
 
+    private PlayerInput playerInput;
+    private InputAction switchCamera;
     private int currentIndex = 0;
 
-    private void Start()
+    private void Awake()
     {
-        ApplyPriorities();
+        playerInput = GetComponent<PlayerInput>();
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        if (cameras.Count == 0) return;
+        if (playerInput == null || playerInput.actions == null) return;
 
-        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        switchCamera = playerInput.actions.FindAction(changeCamera);
+        if (switchCamera != null)
         {
-            currentIndex = (currentIndex + 1) % cameras.Count;
-            ApplyPriorities();
+            switchCamera.performed += OnSwitchCamera;
         }
     }
 
-    private void ApplyPriorities()
+    private void OnDisable()
+    {
+        if (switchCamera != null)
+        {
+            switchCamera.performed -= OnSwitchCamera;
+        }
+    }
+
+    private void Start()
+    {
+        ActivateCurrentCamera();
+    }
+
+    public void OnSwitchCamera(InputAction.CallbackContext context)
+    {
+        if (!context.performed || cameras.Count == 0) return;
+
+        currentIndex = (currentIndex + 1) % cameras.Count;
+        ActivateCurrentCamera();
+    }
+
+    private void ActivateCurrentCamera()
     {
         for (int i = 0; i < cameras.Count; i++)
         {
             if (cameras[i] != null)
             {
-                cameras[i].Priority = (i == currentIndex) ? activePriority : inactivePriority;
+                cameras[i].gameObject.SetActive(i == currentIndex);
             }
         }
     }
