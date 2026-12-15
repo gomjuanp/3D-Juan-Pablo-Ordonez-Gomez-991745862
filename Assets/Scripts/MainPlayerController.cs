@@ -52,13 +52,11 @@ public class MainPlayerController : MonoBehaviour
 
     private void Update()
     {
-        // A/D rotates the player smoothly so the behind-the-back follow camera tracks behind without spinning
         if (Mathf.Abs(moveInput.x) > 0.01f)
         {
             transform.Rotate(0f, moveInput.x * turnSpeed * Time.deltaTime, 0f);
         }
 
-        // W/S drives Root Motion speed
         float speed = Mathf.Clamp01(Mathf.Abs(moveInput.y));
         animator.SetFloat("Speed", speed);
     }

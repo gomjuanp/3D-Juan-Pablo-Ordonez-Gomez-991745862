@@ -40,7 +40,6 @@ public partial class PatrolStepAction : Action
 
         if (needsNewTarget)
         {
-            // Advance to next valid waypoint on the NavMesh
             for (int attempts = 0; attempts < waypoints.Count; attempts++)
             {
                 if (agent.hasPath || attempts > 0)
@@ -79,7 +78,6 @@ public partial class PatrolStepAction : Action
             animator.SetFloat("Speed", 0f);
         }
 
-        // Return Success immediately (as in the Decision Trees slides) so Try In Order re-checks CanSeePlayer next tick
         return Status.Success;
     }
 }
