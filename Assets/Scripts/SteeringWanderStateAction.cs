@@ -13,6 +13,7 @@ public partial class SteeringWanderStateAction : Action
 
     private WanderSteeringBehaviour wanderBehaviour;
     private SeekSteeringBehaviour seekBehaviour;
+    private SteeringAgent steeringAgent;
 
     protected override Status OnStart()
     {
@@ -34,7 +35,7 @@ public partial class SteeringWanderStateAction : Action
         if (wanderBehaviour == null || seekBehaviour == null)
             return Status.Failure;
 
-        SteeringAgent steeringAgent = GameObject.GetComponent<SteeringAgent>();
+        steeringAgent = GameObject.GetComponent<SteeringAgent>();
         if (steeringAgent != null)
             steeringAgent.reachedGoal = false;
 
@@ -45,8 +46,10 @@ public partial class SteeringWanderStateAction : Action
 
     protected override Status OnUpdate()
     {
-        Vector3 flatPos = new Vector3(GameObject.transform.position.x, 0f, GameObject.transform.position.z);
-        if (flatPos.magnitude > maxDistanceVar.Value)
+        Vector3 origin = steeringAgent != null ? steeringAgent.spawnOrigin : Vector3.zero;
+        Vector2 flatPos = new Vector2(GameObject.transform.position.x, GameObject.transform.position.z);
+        Vector2 flatOrigin = new Vector2(origin.x, origin.z);
+        if (Vector2.Distance(flatPos, flatOrigin) > maxDistanceVar.Value)
         {
             stateVar.Value = SteeringBotState.Seek;
             return Status.Success;

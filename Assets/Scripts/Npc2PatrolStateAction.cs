@@ -19,6 +19,7 @@ public partial class Npc2PatrolStateAction : Action
     private BlackboardVariable<GameObject> playerVar;
     private BlackboardVariable<float> visionRangeVar;
     private BlackboardVariable<float> rotationSpeedVar;
+    private bool hasCheeredForSighting = false;
 
     protected override Status OnStart()
     {
@@ -47,17 +48,27 @@ public partial class Npc2PatrolStateAction : Action
         Animator animator = animatorVar.Value;
 
         // 1. Check 90-degree vision cone for Main Player
-        if (playerVar.Value != null &&
-            VisionHelper.CanSeeTarget(GameObject.transform, playerVar.Value.transform, visionRangeVar.Value, 90f))
+        bool canSeePlayer = playerVar.Value != null &&
+            VisionHelper.CanSeeTarget(GameObject.transform, playerVar.Value.transform, visionRangeVar.Value, 90f);
+
+        if (canSeePlayer)
         {
-            agent.isStopped = true;
-            animator.SetFloat("Speed", 0f);
-            stateVar.Value = NPC2State.Cheering;
-            return Status.Success;
+            if (!hasCheeredForSighting)
+            {
+                hasCheeredForSighting = true;
+                agent.isStopped = true;
+                animator.SetFloat("Speed", 0f);
+                stateVar.Value = NPC2State.Cheering;
+                return Status.Success;
+            }
+        }
+        else
+        {
+            hasCheeredForSighting = false;
         }
 
         // 2. Check waypoint arrival & tired threshold (5 waypoints)
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        if (agent.hasPath && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             visitedVar.Value++;
             indexVar.Value = (indexVar.Value + 1) % waypointsVar.Value.Count;

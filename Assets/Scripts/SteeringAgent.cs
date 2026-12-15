@@ -19,8 +19,15 @@ public class SteeringAgent : MonoBehaviour
     public bool useRootMotion = true;
     public bool useGravity = true;
 
+    public Vector3 spawnOrigin { get; private set; }
+
     private Animator animator;
     private CharacterController characterController;
+
+    private void Awake()
+    {
+        spawnOrigin = transform.position;
+    }
 
     private void Start()
     {
@@ -46,11 +53,9 @@ public class SteeringAgent : MonoBehaviour
         foreach (SteeringBehaviourBase behaviour in steeringBehaviours)
         {
             if (!behaviour.enabled) continue;
-            else if (behaviour.enabled)
-            {
-                totalForce = totalForce + (behaviour.CalculateForce() * behaviour.weight);
-                totalForce = Vector3.ClampMagnitude(totalForce, maxForce);
-            }
+
+            totalForce = totalForce + (behaviour.CalculateForce() * behaviour.weight);
+            totalForce = Vector3.ClampMagnitude(totalForce, maxForce);
         }
         return totalForce;
     }

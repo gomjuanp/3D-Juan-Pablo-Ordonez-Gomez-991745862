@@ -329,8 +329,9 @@ MonoBehaviour:
           m_Value1: 3282115049331433116
         m_FieldValues: []
         m_Mode: 1
-        <ConditionModels>k__BackingField: []
-        <RequiresAllConditionsTrue>k__BackingField: 0
+        <ConditionModels>k__BackingField:
+        - rid: 3611511220738982900
+        <RequiresAllConditionsTrue>k__BackingField: 1
         <ShouldTruncateNodeUI>k__BackingField: 0
         <ObserverType>k__BackingField: 0
     - rid: 3611511220738982739
@@ -411,7 +412,7 @@ MonoBehaviour:
         LocalValue:
           rid: 3611511220738982752
         LinkedVariable:
-          rid: -2
+          rid: 3611511220738982828
     - rid: 3611511220738982750
       type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
@@ -712,6 +713,106 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 3611511220738982900
+      type: {class: ConditionModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        ConditionType:
+          m_SerializableType: CanSeePlayerCondition, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        ConditionTypeID:
+          m_Value0: 927917448857780426
+          m_Value1: 53248
+        NodeModel:
+          rid: 3611511220738982738
+        m_FieldValues:
+        - rid: 3611511220738982901
+        - rid: 3611511220738982902
+        - rid: 3611511220738982903
+        OperatorFieldModel:
+          rid: -2
+    - rid: 3611511220738982901
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Self
+        Type:
+          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3611511220738982904
+        LinkedVariable:
+          rid: 3611511220738982907
+    - rid: 3611511220738982902
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: Player
+        Type:
+          m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        LocalValue:
+          rid: 3611511220738982905
+        LinkedVariable:
+          rid: 3611511220738982908
+    - rid: 3611511220738982903
+      type: {class: BehaviorGraphNodeModel/FieldModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        FieldName: VisionRange
+        Type:
+          m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        LocalValue:
+          rid: 3611511220738982906
+        LinkedVariable:
+          rid: 3611511220738982909
+    - rid: 3611511220738982904
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 3611511220738982905
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 0}
+    - rid: 3611511220738982906
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 0
+    - rid: 3611511220738982907
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 3611511220738982908
+      type: {class: 'TypedVariableModel`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 3502121584843430826
+          m_Value1: 2863159514322949345
+        Name: Player
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: {fileID: 0}
+    - rid: 3611511220738982909
+      type: {class: 'TypedVariableModel`1[[System.Single, mscorlib]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        ID:
+          m_Value0: 11409227903137056234
+          m_Value1: 10109829450960997281
+        Name: VisionRange
+        IsExposed: 1
+        m_IsShared: 0
+        m_Value: 10
 --- !u!114 &1179884583530041469
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -1028,8 +1129,9 @@ MonoBehaviour:
           rid: 3611511220738982830
         m_Child:
           rid: 3611511220738982833
-        m_Conditions: []
-        m_RequiresAllConditions: 0
+        m_Conditions:
+        - rid: 3611511220738982910
+        m_RequiresAllConditions: 1
         m_ObserverType: 0
     - rid: 3611511220738982832
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
@@ -1058,7 +1160,7 @@ MonoBehaviour:
         NavMeshAgent:
           rid: 3611511220738982721
         Animator:
-          rid: 3611511220738982760
+          rid: 3611511220738982722
         HasSpottedPlayer:
           rid: 3611511220738982727
     - rid: 3611511220738982834
@@ -1095,3 +1197,14 @@ MonoBehaviour:
           rid: 3611511220738982724
         RotationSpeed:
           rid: 3611511220738982726
+    - rid: 3611511220738982910
+      type: {class: CanSeePlayerCondition, ns: , asm: Assembly-CSharp}
+      data:
+        Graph:
+          rid: 3611511220738982586
+        Self:
+          rid: 3611511220738982719
+        Player:
+          rid: 3611511220738982720
+        VisionRange:
+          rid: 3611511220738982725

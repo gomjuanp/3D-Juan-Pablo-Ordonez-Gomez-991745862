@@ -42,8 +42,9 @@ public partial class SteeringSeekStateAction : Action
         if (steeringAgent != null)
             steeringAgent.reachedGoal = false;
 
+        Vector3 origin = steeringAgent != null ? steeringAgent.spawnOrigin : Vector3.zero;
         Vector2 randomCircle = Random.insideUnitCircle * seekRadiusVar.Value;
-        targetPoint = new Vector3(randomCircle.x, GameObject.transform.position.y, randomCircle.y);
+        targetPoint = new Vector3(origin.x + randomCircle.x, GameObject.transform.position.y, origin.z + randomCircle.y);
 
         seekBehaviour.target = targetPoint;
         wanderBehaviour.enabled = false;

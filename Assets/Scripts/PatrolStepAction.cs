@@ -25,23 +25,52 @@ public partial class PatrolStepAction : Action
         if (agent == null || animator == null || waypoints == null || waypoints.Count == 0)
             return Status.Failure;
 
+        if (!agent.isOnNavMesh)
+            return Status.Failure;
+
         agent.isStopped = false;
 
-        if (!agent.hasPath || (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance))
+        float arriveDist = Mathf.Max(agent.stoppingDistance, 0.5f);
+        bool needsNewTarget = !agent.pathPending && (
+            !agent.hasPath ||
+            agent.pathStatus != NavMeshPathStatus.PathComplete ||
+            agent.remainingDistance <= arriveDist ||
+            agent.desiredVelocity.sqrMagnitude < 0.001f
+        );
+
+        if (needsNewTarget)
         {
-            if (agent.hasPath)
+            // Advance to next valid waypoint on the NavMesh
+            for (int attempts = 0; attempts < waypoints.Count; attempts++)
             {
-                CurrentWaypointIndex.Value = (CurrentWaypointIndex.Value + 1) % waypoints.Count;
+                if (agent.hasPath || attempts > 0)
+                {
+                    CurrentWaypointIndex.Value = (CurrentWaypointIndex.Value + 1) % waypoints.Count;
+                }
+
+                GameObject wp = waypoints[CurrentWaypointIndex.Value];
+                if (wp == null) continue;
+
+                Vector3 dest = wp.transform.position;
+                if (NavMesh.SamplePosition(dest, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+                {
+                    dest = hit.position;
+                }
+
+                if (agent.SetDestination(dest))
+                {
+                    break;
+                }
             }
-            agent.SetDestination(waypoints[CurrentWaypointIndex.Value].transform.position);
         }
 
-        if (agent.desiredVelocity != Vector3.zero)
+        Vector3 desired = agent.desiredVelocity;
+        desired.y = 0f;
+        if (desired.sqrMagnitude > 0.001f)
         {
-            float speed = Vector3.Project(agent.desiredVelocity, GameObject.transform.forward).magnitude;
-            animator.SetFloat("Speed", speed);
+            animator.SetFloat("Speed", desired.magnitude);
 
-            Quaternion lookRot = Quaternion.LookRotation(agent.desiredVelocity.normalized);
+            Quaternion lookRot = Quaternion.LookRotation(desired.normalized);
             GameObject.transform.rotation = Quaternion.Slerp(
                 GameObject.transform.rotation, lookRot, Time.deltaTime * RotationSpeed.Value);
         }

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController), typeof(Animator), typeof(PlayerInput))]
 public class MainPlayerController : MonoBehaviour
 {
-    [SerializeField] private float rotationSpeed = 10f;
+    [SerializeField] private float turnSpeed = 120f;
     [SerializeField] private float gravity = -9.81f;
     [SerializeField] private float raycastDistance = 100f;
 
@@ -19,13 +19,24 @@ public class MainPlayerController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+    private void OnDisable()
+    {
+        moveInput = Vector2.zero;
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", 0f);
+        }
+    }
+
     public void OnMove(InputValue value)
     {
+        if (!isActiveAndEnabled) return;
         moveInput = value.Get<Vector2>();
     }
 
     public void OnClick(InputValue value)
     {
+        if (!isActiveAndEnabled) return;
         if (!value.isPressed || Camera.main == null || Mouse.current == null) return;
 
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -41,20 +52,15 @@ public class MainPlayerController : MonoBehaviour
 
     private void Update()
     {
-        // Move relative to the active camera on the XZ plane
-        Transform cam = Camera.main != null ? Camera.main.transform : transform;
-        Vector3 camForward = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
-        Vector3 camRight = Vector3.ProjectOnPlane(cam.right, Vector3.up).normalized;
-
-        Vector3 moveDir = (camForward * moveInput.y + camRight * moveInput.x);
-        float speed = Mathf.Clamp01(moveDir.magnitude);
-        animator.SetFloat("Speed", speed);
-
-        if (moveDir.sqrMagnitude > 0.01f)
+        // A/D rotates the player smoothly so the behind-the-back follow camera tracks behind without spinning
+        if (Mathf.Abs(moveInput.x) > 0.01f)
         {
-            Quaternion targetRot = Quaternion.LookRotation(moveDir.normalized);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, Time.deltaTime * rotationSpeed);
+            transform.Rotate(0f, moveInput.x * turnSpeed * Time.deltaTime, 0f);
         }
+
+        // W/S drives Root Motion speed
+        float speed = Mathf.Clamp01(Mathf.Abs(moveInput.y));
+        animator.SetFloat("Speed", speed);
     }
 
     private void OnAnimatorMove()
@@ -66,6 +72,11 @@ public class MainPlayerController : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
 
         Vector3 delta = animator.deltaPosition;
+        if (moveInput.y < -0.01f)
+        {
+            delta.x = -delta.x;
+            delta.z = -delta.z;
+        }
         delta.y += verticalVelocity * Time.deltaTime;
         controller.Move(delta);
     }
