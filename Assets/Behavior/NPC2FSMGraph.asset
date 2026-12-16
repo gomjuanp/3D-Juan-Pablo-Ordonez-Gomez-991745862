@@ -143,8 +143,8 @@ MonoBehaviour:
   m_Name: NPC2FSMGraph Blackboard
   m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
   AssetID:
-    m_Value0: 0
-    m_Value1: 0
+    m_Value0: 9574432382984999869
+    m_Value1: 412507957691832969
   m_Variables:
   - rid: 3611511220738982039
   - rid: 3611511220738982070
@@ -308,7 +308,7 @@ MonoBehaviour:
   - rid: 3611511220738982380
   - rid: 3611511220738982387
   - rid: 3611511220738982394
-  m_VersionTimestamp: 639329245047364544
+  m_VersionTimestamp: 639329680572025301
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 4066683279315876662}
   m_RuntimeGraph: {fileID: 1556967463080098807}
@@ -473,7 +473,7 @@ MonoBehaviour:
     - rid: 3611511220738982364
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: -316.81104, y: 256.14297}
+        Position: {x: -399.80374, y: 253.57619}
         ID:
           m_Value0: 5851348440312751791
           m_Value1: 9994918314230585483
@@ -505,7 +505,7 @@ MonoBehaviour:
     - rid: 3611511220738982366
       type: {class: FloatingPortNodeModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
-        Position: {x: 83.18895, y: 256.14297}
+        Position: {x: 140.51381, y: 249.2982}
         ID:
           m_Value0: 8140940316125732031
           m_Value1: 17281379132602802477
@@ -611,7 +611,7 @@ MonoBehaviour:
     - rid: 3611511220738982380
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: -316.40598, y: 340.1836}
+        Position: {x: -406.2435, y: 342.7504}
         ID:
           m_Value0: 4479150875669625851
           m_Value1: 13841345555278322698
@@ -683,7 +683,7 @@ MonoBehaviour:
     - rid: 3611511220738982394
       type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
       data:
-        Position: {x: 83.783394, y: 341.11862}
+        Position: {x: 127.41874, y: 340.26303}
         ID:
           m_Value0: 8971314235141456817
           m_Value1: 11150923853705668956
@@ -749,7 +749,7 @@ MonoBehaviour:
         BlackboardGroupReferences: []
         Root:
           rid: 3611511220738982558
-        m_VersionTimestamp: 639329245047364544
+        m_VersionTimestamp: 639329680572025301
     - rid: 3611511220738982043
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
